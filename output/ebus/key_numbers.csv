@@ -1,0 +1,12 @@
+﻿Measure,Value
+Bus duties on a weekday (chained from the timetable),"2,306"
+Peak trips running at once (lower bound on duties),"1,850"
+Median km per duty (including empty running),198
+"Empty running between stations, all duties","6,816 km"
+Duties above 250 km,146 (6%)
+Duties with a layover of 45 minutes or more,"2,215"
+Energy for a full weekday of service,613 MWh
+Average overnight charging time per bus,1.8 hours at 150 kW
+"Most buses charging at the same moment, if each plugs in on return",919 (138 MW)
+One charger per bus would need,"2,306 chargers (346 MW)"
+Buses whose night is too short to recharge (charge time + 1 hour),0
