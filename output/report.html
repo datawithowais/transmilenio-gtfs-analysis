@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TransMilenio scheduled service analysis</title>
+<style>
+  :root { --ink:#1f2933; --muted:#616e7c; --line:#e4e7eb; --accent:#c2410c; --bg:#ffffff; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 Georgia, "Times New Roman", serif; }
+  main { max-width:860px; margin:0 auto; padding:40px 16px 64px; }
+  h1 { font-size:28px; line-height:1.25; margin:0 0 6px; }
+  h2 { font:600 13px/1.4 Arial, sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin:40px 0 10px; }
+  .meta { color:var(--muted); font:13px/1.5 Arial, sans-serif; }
+  p { margin:0 0 12px; }
+  img { width:100%; height:auto; margin:8px 0 4px; }
+  .note { color:var(--muted); font:12px/1.5 Arial, sans-serif; margin-bottom:8px; }
+  .scroll { overflow-x:auto; }
+  table.t { border-collapse:collapse; width:100%; font:13px/1.4 Arial, sans-serif; }
+  table.t th, table.t td { padding:6px 8px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+  table.t th:first-child, table.t td:first-child { text-align:left; }
+  table.t thead th { color:var(--muted); font-weight:600; }
+  footer { margin-top:48px; color:var(--muted); font:12px/1.6 Arial, sans-serif; border-top:1px solid var(--line); padding-top:12px; }
+</style>
+</head>
+<body>
+<main>
+<h1>TransMilenio, Bogotá: what the published timetable says about the service</h1>
+<p class="meta">Muhammad Owais &middot; analysis of the open GTFS feed GTFS_20261027.zip &middot; feed valid 2026-01-01 to 2026-12-31 &middot; scope: Transmilenio-Troncal, Transmilenio-Dual routes</p>
+
+<h2>What the timetable shows</h2>
+<p><strong>A two-peak operation that leaves half the fleet idle at midday.</strong> On a weekday the trunk network runs 19,851 scheduled trips on 126 routes and 434,000 vehicle-km. Up to 1,865 trips are on the road at the same time (18:10), with 1,830 in the morning peak (07:30), but only about 900 between 11:00 and 14:00. The fleet is sized for two short peaks. Midday is where maintenance, driver breaks and any off-peak service changes can be planned without buying buses.</p>
+<p><strong>Stop spacing matters more than anything else for speed.</strong> Trips that stop at fewer than 0.6 stations per kilometre run at a median 23.7 km/h. Trips that stop more than once per kilometre run at 17.7 km/h. Express patterns save roughly a quarter of the travel time on the same corridors. The routes that also run partly in mixed traffic ("dual" services) are the slowest group, at 17.8 km/h against 21.4 km/h for trunk-only routes.</p>
+<p><strong>Weekend service falls steeply on Sundays.</strong> Saturday keeps 80% of weekday trips. Sunday keeps 48% of the trips and only 29% of the peak buses (536 against 1,865), so Sunday riders face much longer waits on the routes that do run.</p>
+<p><strong>The central interchange carries the heaviest schedule.</strong> Ricaurte (5,137 scheduled departures a weekday) and Avenida Jiménez (4,417) lead the network. That is where any delay spreads fastest, and where station capacity and platform management deserve the closest monitoring.</p>
+<p><strong>The feed needs a few fixes before it is used to judge performance.</strong> Four routes (L18, S43, K54 and H75) show median scheduled speeds of 50 to 67 km/h, which is impossible on a BRT corridor. Their route shapes and timetables do not agree, which also affects any journey planner using them. A further 17 trips exceed 60 km/h, and two stops are duplicated. If an operator's kilometres or punctuality were paid from this feed, these errors would carry straight into the payments.</p>
+<p class="note">Scope: TransMilenio trunk and dual routes only (feeder, zonal and cable services excluded). All figures come from the published timetable, not from actual operations.</p>
+
+
+<h2>Network on a typical day</h2>
+<div class="scroll"><table class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Weekday</th>
+      <th>Saturday</th>
+      <th>Sunday</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Date analysed</th>
+      <td>2026-10-27</td>
+      <td>2026-10-31</td>
+      <td>2026-11-01</td>
+    </tr>
+    <tr>
+      <th>Scheduled trips</th>
+      <td>19851</td>
+      <td>15850</td>
+      <td>9589</td>
+    </tr>
+    <tr>
+      <th>Routes operating</th>
+      <td>126</td>
+      <td>108</td>
+      <td>73</td>
+    </tr>
+    <tr>
+      <th>Peak trips running at once</th>
+      <td>1865</td>
+      <td>1087</td>
+      <td>536</td>
+    </tr>
+    <tr>
+      <th>Time of peak</th>
+      <td>18:10</td>
+      <td>07:49</td>
+      <td>17:40</td>
+    </tr>
+    <tr>
+      <th>Scheduled vehicle-km</th>
+      <td>434,306</td>
+      <td>337,701</td>
+      <td>185,728</td>
+    </tr>
+    <tr>
+      <th>Median scheduled speed (km/h)</th>
+      <td>20.0</td>
+      <td>20.8</td>
+      <td>21.3</td>
+    </tr>
+  </tbody>
+</table></div>
+<p class="note">A typical day is the weekday, Saturday and Sunday with the most scheduled trips in the first five weeks of the feed, so public holidays do not distort the figures. Speeds and vehicle-km use the route shapes in the feed.</p>
+
+<h2>Scheduled trips running through the day</h2>
+<img src="charts/vehicles_in_service.png" alt="Scheduled trips running by time of day, weekday, Saturday and Sunday">
+<p class="note">Trips running at the same moment set the minimum fleet needed in service, before spares and layover.</p>
+
+<h2>Departures by hour on the busiest routes</h2>
+<img src="charts/departures_heatmap.png" alt="Departures per hour for the fifteen busiest routes">
+
+<h2>Scheduled speed by route</h2>
+<img src="charts/route_speed.png" alt="Slowest and fastest routes by median scheduled speed">
+<p class="note">The ten slowest routes are shown in orange and the ten fastest in dark grey. The dashed line is the median across all routes. Routes with an implausible median speed (above 45 km/h, where shape and timetable disagree) are left out here and counted under data quality.</p>
+
+<h2>Busiest stations</h2>
+<img src="charts/busiest_stops.png" alt="Stations with the most scheduled departures on a weekday">
+
+<h2>Route table, typical weekday (25 routes with most trips)</h2>
+<div class="scroll"><table class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Route</th>
+      <th>Trips</th>
+      <th>First</th>
+      <th>Last</th>
+      <th>Span (h)</th>
+      <th>AM peak headway (min)</th>
+      <th>Length (km)</th>
+      <th>Run time (min)</th>
+      <th>Speed (km/h)</th>
+      <th>Vehicle-km</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>0</th>
+      <td>FZ63</td>
+      <td>348</td>
+      <td>04:15</td>
+      <td>22:19</td>
+      <td>18.1</td>
+      <td>1.8</td>
+      <td>24.6</td>
+      <td>90.2</td>
+      <td>16.3</td>
+      <td>8,550.7</td>
+    </tr>
+    <tr>
+      <th>1</th>
+      <td>ML82</td>
+      <td>311</td>
+      <td>04:00</td>
+      <td>24:03</td>
+      <td>20.1</td>
+      <td>4.0</td>
+      <td>39.0</td>
+      <td>164.8</td>
+      <td>14.2</td>
+      <td>12,134.3</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>D81</td>
+      <td>302</td>
+      <td>04:00</td>
+      <td>24:07</td>
+      <td>20.1</td>
+      <td>3.8</td>
+      <td>24.1</td>
+      <td>87.2</td>
+      <td>16.6</td>
+      <td>7,291.5</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>L81</td>
+      <td>293</td>
+      <td>05:00</td>
+      <td>24:13</td>
+      <td>19.2</td>
+      <td>3.5</td>
+      <td>25.0</td>
+      <td>102.0</td>
+      <td>14.7</td>
+      <td>7,323.6</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>G12</td>
+      <td>282</td>
+      <td>04:30</td>
+      <td>23:53</td>
+      <td>19.4</td>
+      <td>4.0</td>
+      <td>26.9</td>
+      <td>59.2</td>
+      <td>27.2</td>
+      <td>7,587.3</td>
+    </tr>
+    <tr>
+      <th>5</th>
+      <td>B72</td>
+      <td>277</td>
+      <td>04:30</td>
+      <td>23:59</td>
+      <td>19.5</td>
+      <td>2.8</td>
+      <td>29.7</td>
+      <td>68.2</td>
+      <td>26.1</td>
+      <td>8,214.5</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>MK86</td>
+      <td>276</td>
+      <td>04:30</td>
+      <td>22:59</td>
+      <td>18.5</td>
+      <td>5.0</td>
+      <td>44.7</td>
+      <td>153.1</td>
+      <td>17.5</td>
+      <td>12,329.3</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>F23</td>
+      <td>266</td>
+      <td>04:45</td>
+      <td>23:45</td>
+      <td>19.0</td>
+      <td>7.0</td>
+      <td>14.5</td>
+      <td>52.1</td>
+      <td>16.7</td>
+      <td>3,852.1</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>E42</td>
+      <td>255</td>
+      <td>04:00</td>
+      <td>23:36</td>
+      <td>19.6</td>
+      <td>4.5</td>
+      <td>19.0</td>
+      <td>44.2</td>
+      <td>25.8</td>
+      <td>4,852.7</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>K43</td>
+      <td>255</td>
+      <td>04:00</td>
+      <td>23:49</td>
+      <td>19.8</td>
+      <td>3.8</td>
+      <td>23.8</td>
+      <td>59.5</td>
+      <td>24.0</td>
+      <td>6,077.3</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>H15</td>
+      <td>250</td>
+      <td>04:30</td>
+      <td>24:33</td>
+      <td>20.1</td>
+      <td>3.2</td>
+      <td>27.5</td>
+      <td>97.5</td>
+      <td>16.9</td>
+      <td>6,876.8</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>5</td>
+      <td>246</td>
+      <td>04:30</td>
+      <td>24:36</td>
+      <td>20.1</td>
+      <td>4.0</td>
+      <td>13.7</td>
+      <td>50.8</td>
+      <td>16.2</td>
+      <td>3,372.5</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>B12</td>
+      <td>241</td>
+      <td>04:00</td>
+      <td>23:46</td>
+      <td>19.8</td>
+      <td>3.8</td>
+      <td>27.4</td>
+      <td>58.5</td>
+      <td>28.1</td>
+      <td>6,591.8</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>H72</td>
+      <td>241</td>
+      <td>05:30</td>
+      <td>23:58</td>
+      <td>18.5</td>
+      <td>5.8</td>
+      <td>29.4</td>
+      <td>68.2</td>
+      <td>25.9</td>
+      <td>7,087.4</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>J23</td>
+      <td>240</td>
+      <td>04:00</td>
+      <td>23:40</td>
+      <td>19.7</td>
+      <td>4.0</td>
+      <td>14.6</td>
+      <td>51.5</td>
+      <td>17.1</td>
+      <td>3,514.4</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>H13</td>
+      <td>235</td>
+      <td>05:30</td>
+      <td>23:07</td>
+      <td>17.6</td>
+      <td>3.1</td>
+      <td>25.8</td>
+      <td>80.8</td>
+      <td>19.2</td>
+      <td>6,074.2</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>5</td>
+      <td>235</td>
+      <td>04:00</td>
+      <td>23:54</td>
+      <td>19.9</td>
+      <td>5.0</td>
+      <td>13.6</td>
+      <td>47.8</td>
+      <td>17.1</td>
+      <td>3,198.3</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>H20</td>
+      <td>233</td>
+      <td>04:30</td>
+      <td>23:15</td>
+      <td>18.8</td>
+      <td>2.8</td>
+      <td>26.1</td>
+      <td>92.0</td>
+      <td>17.0</td>
+      <td>6,081.0</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>S42</td>
+      <td>231</td>
+      <td>04:30</td>
+      <td>24:09</td>
+      <td>19.6</td>
+      <td>7.0</td>
+      <td>19.1</td>
+      <td>45.0</td>
+      <td>25.5</td>
+      <td>4,411.8</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>H83</td>
+      <td>224</td>
+      <td>04:30</td>
+      <td>24:15</td>
+      <td>19.8</td>
+      <td>5.0</td>
+      <td>13.9</td>
+      <td>45.0</td>
+      <td>18.6</td>
+      <td>3,120.7</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>B75</td>
+      <td>222</td>
+      <td>04:00</td>
+      <td>24:16</td>
+      <td>20.3</td>
+      <td>4.0</td>
+      <td>29.3</td>
+      <td>91.6</td>
+      <td>19.2</td>
+      <td>6,504.6</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>1</td>
+      <td>221</td>
+      <td>04:30</td>
+      <td>23:21</td>
+      <td>18.9</td>
+      <td>4.0</td>
+      <td>10.7</td>
+      <td>24.0</td>
+      <td>26.7</td>
+      <td>2,359.1</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>C17</td>
+      <td>220</td>
+      <td>04:00</td>
+      <td>21:17</td>
+      <td>17.3</td>
+      <td>3.2</td>
+      <td>30.7</td>
+      <td>83.0</td>
+      <td>22.2</td>
+      <td>6,751.4</td>
+    </tr>
+    <tr>
+      <th>23</th>
+      <td>K16</td>
+      <td>218</td>
+      <td>05:00</td>
+      <td>23:16</td>
+      <td>18.3</td>
+      <td>4.4</td>
+      <td>25.8</td>
+      <td>55.5</td>
+      <td>27.9</td>
+      <td>5,623.9</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>8</td>
+      <td>216</td>
+      <td>04:30</td>
+      <td>24:38</td>
+      <td>20.1</td>
+      <td>5.5</td>
+      <td>21.2</td>
+      <td>74.2</td>
+      <td>17.1</td>
+      <td>4,577.8</td>
+    </tr>
+  </tbody>
+</table></div>
+<p class="note">AM peak headway is the median gap between departures from the first stop between 06:00 and 09:00.</p>
+
+<h2>Data quality checks on the feed</h2>
+<div class="scroll"><table class="dataframe t">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Check</th>
+      <th>Count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Stops with missing or zero coordinates</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Trips without a shape</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Routes without any trip</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Trips on the analysed weekday with scheduled speed above 60 km/h</td>
+      <td>17</td>
+    </tr>
+    <tr>
+      <td>Routes whose median scheduled speed exceeds 45 km/h (shape and timetable disagree)</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>Trips on the analysed weekday with scheduled speed below 8 km/h</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Duplicate stop names at identical coordinates</td>
+      <td>2</td>
+    </tr>
+  </tbody>
+</table></div>
+
+<footer>
+Source: TransMilenio S.A., static GTFS published on the TransMilenio open data portal, licensed CC BY-SA 4.0. This analysis covers the scheduled service only, not actual operations or ridership. Code and method: Python and pandas. Generated 18 December 2026. Agencies in the feed: Transmilenio-Troncal, Transmilenio-Alimentadores, Transmilenio-Dual, Zonal-Urbano, Zonal-Complementario, Zonal-Especial, TransMiCable.
+</footer>
+</main>
+</body>
+</html>

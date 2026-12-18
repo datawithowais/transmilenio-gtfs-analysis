@@ -1,0 +1,8 @@
+﻿Check,Count
+Stops with missing or zero coordinates,0
+Trips without a shape,0
+Routes without any trip,0
+Trips on the analysed weekday with scheduled speed above 60 km/h,17
+Routes whose median scheduled speed exceeds 45 km/h (shape and timetable disagree),4
+Trips on the analysed weekday with scheduled speed below 8 km/h,0
+Duplicate stop names at identical coordinates,2

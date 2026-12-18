@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TransMilenio scheduled service analysis</title>
+<style>
+  :root {{ --ink:#1f2933; --muted:#616e7c; --line:#e4e7eb; --accent:#c2410c; --bg:#ffffff; }}
+  body {{ margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 Georgia, "Times New Roman", serif; }}
+  main {{ max-width:860px; margin:0 auto; padding:40px 16px 64px; }}
+  h1 {{ font-size:28px; line-height:1.25; margin:0 0 6px; }}
+  h2 {{ font:600 13px/1.4 Arial, sans-serif; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin:40px 0 10px; }}
+  .meta {{ color:var(--muted); font:13px/1.5 Arial, sans-serif; }}
+  p {{ margin:0 0 12px; }}
+  img {{ width:100%; height:auto; margin:8px 0 4px; }}
+  .note {{ color:var(--muted); font:12px/1.5 Arial, sans-serif; margin-bottom:8px; }}
+  .scroll {{ overflow-x:auto; }}
+  table.t {{ border-collapse:collapse; width:100%; font:13px/1.4 Arial, sans-serif; }}
+  table.t th, table.t td {{ padding:6px 8px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }}
+  table.t th:first-child, table.t td:first-child {{ text-align:left; }}
+  table.t thead th {{ color:var(--muted); font-weight:600; }}
+  footer {{ margin-top:48px; color:var(--muted); font:12px/1.6 Arial, sans-serif; border-top:1px solid var(--line); padding-top:12px; }}
+</style>
+</head>
+<body>
+<main>
+<h1>TransMilenio, Bogotá: what the published timetable says about the service</h1>
+<p class="meta">Muhammad Owais &middot; analysis of the open GTFS feed {feed} &middot; feed valid {start} to {end} &middot; scope: {filter}</p>
+
+<!--FINDINGS-->
+
+<h2>Network on a typical day</h2>
+<div class="scroll">{summary}</div>
+<p class="note">A typical day is the weekday, Saturday and Sunday with the most scheduled trips in the first five weeks of the feed, so public holidays do not distort the figures. Speeds and vehicle-km use the route shapes in the feed.</p>
+
+<h2>Scheduled trips running through the day</h2>
+<img src="{c1}" alt="Scheduled trips running by time of day, weekday, Saturday and Sunday">
+<p class="note">Trips running at the same moment set the minimum fleet needed in service, before spares and layover.</p>
+
+<h2>Departures by hour on the busiest routes</h2>
+<img src="{c3}" alt="Departures per hour for the fifteen busiest routes">
+
+<h2>Scheduled speed by route</h2>
+<img src="{c2}" alt="Slowest and fastest routes by median scheduled speed">
+<p class="note">The ten slowest routes are shown in orange and the ten fastest in dark grey. The dashed line is the median across all routes. Routes with an implausible median speed (above 45 km/h, where shape and timetable disagree) are left out here and counted under data quality.</p>
+
+<h2>Busiest stations</h2>
+<img src="{c4}" alt="Stations with the most scheduled departures on a weekday">
+
+<h2>Route table, typical weekday (25 routes with most trips)</h2>
+<div class="scroll">{routes}</div>
+<p class="note">AM peak headway is the median gap between departures from the first stop between 06:00 and 09:00.</p>
+
+<h2>Data quality checks on the feed</h2>
+<div class="scroll">{quality}</div>
+
+<footer>
+Source: TransMilenio S.A., static GTFS published on the TransMilenio open data portal, licensed CC BY-SA 4.0. This analysis covers the scheduled service only, not actual operations or ridership. Code and method: Python and pandas. Generated {generated}. Agencies in the feed: {agencies}.
+</footer>
+</main>
+</body>
+</html>
