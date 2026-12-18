@@ -2,7 +2,7 @@
 
 What a BRT network's published timetable says about its service: fleet in use through the day, frequency, speed, the busiest stations and the quality of the data itself. It uses only the open static GTFS feed, with no operator data.
 
-**Report:** [`output/report.html`](output/report.html) (open it in a browser). The KPI tables are CSV files in [`output/`](output/).
+**Read the report online:** https://datawithowais.github.io/transmilenio-gtfs-analysis/output/report.html The KPI tables are CSV files in [`output/`](output/).
 
 ![Scheduled trips running through the day](output/charts/vehicles_in_service.png)
 
