@@ -1,0 +1,7 @@
+﻿Measure,Value
+"Peak trips running at once, weekday","1,865"
+Fleet needed with 10% spares (assumption),"2,052"
+Buses not needed between 11:00 and 14:00,969
+"Scheduled bus-hours, weekday","21,667"
+Bus-hours saved each weekday if the 58 routes slower than the median (20.0 km/h) ran at the median,"1,819 (8.4%)"
+"Of the 25 busiest weekday routes, routes with no Sunday service",9

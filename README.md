@@ -2,17 +2,19 @@
 
 What a BRT network's published timetable says about its service: fleet in use through the day, frequency, speed, the busiest stations and the quality of the data itself. It uses only the open static GTFS feed, with no operator data.
 
-**Read the report online:** https://datawithowais.github.io/transmilenio-gtfs-analysis/output/report.html The KPI tables are CSV files in [`output/`](output/).
+**Read the report online:** https://datawithowais.github.io/transmilenio-gtfs-analysis/output/report.html
+
+The KPI tables are CSV files in [`output/`](output/). The list of feed errors to correct is [`output/feed_issues_to_fix.csv`](output/feed_issues_to_fix.csv).
 
 ![Scheduled trips running through the day](output/charts/vehicles_in_service.png)
 
-## Findings (trunk and dual routes, feed of 27 October 2026)
+## Findings and actions (trunk and dual routes, feed of 27 October 2026)
 
-- **A two-peak operation.** On a weekday the trunk network runs 19,851 trips on 126 routes and 434,000 scheduled vehicle-km. Up to 1,865 trips run at the same time (18:10), against about 900 at midday, so the fleet is sized for two short peaks.
-- **Stop spacing drives speed.** Trips that stop at fewer than 0.6 stations per km run at a median 23.7 km/h, while trips that stop more than once per km run at 17.7 km/h. Routes that run partly in mixed traffic are the slowest group (17.8 against 21.4 km/h).
-- **Sunday service falls steeply.** Sunday has 48% of weekday trips and 29% of the weekday peak buses.
-- **The central interchange is the pressure point.** Ricaurte has 5,137 scheduled departures a weekday and Avenida Jiménez 4,417.
-- **The feed needs fixes before it is used for performance measurement.** On four routes the shapes and timetables disagree, giving impossible scheduled speeds of 50 to 67 km/h. A further 17 trips exceed 60 km/h, and two stops are duplicated.
+- **The fleet is sized for two short peaks.** Up to 1,865 trips run at once on a weekday, against about 900 at midday, so 969 buses are not needed between 11:00 and 14:00. *Action:* plan maintenance and driver breaks into that window. Peak-spreading measures reduce the fleet that has to be bought.
+- **Speed is the largest lever on cost.** Trips with sparse stops run at 23.7 km/h against 17.7 km/h for all-stop patterns. If the 58 routes slower than the 20 km/h median ran at the median, they would need about 1,800 fewer bus-hours a weekday (8% of all scheduled hours). *Action:* target those routes first with bus priority, express patterns and faster boarding.
+- **Sunday service is cut by withdrawing routes.** 9 of the 25 busiest weekday routes do not run on Sunday, while the routes that do run keep similar frequencies. *Action:* test a lower-frequency Sunday service on the busiest withdrawn routes.
+- **The central interchange carries the heaviest schedule.** Ricaurte has 5,137 scheduled departures a weekday and Avenida Jiménez 4,417. *Action:* put these stations first in capacity and dwell-time monitoring.
+- **The feed has errors to fix before anyone is paid on it.** 14 trips on route MK86 are scheduled above 60 km/h, four low-volume routes have shapes that disagree with their timetables, and two stops are duplicated. All 24 items are listed in [`output/feed_issues_to_fix.csv`](output/feed_issues_to_fix.csv), ready to send to the publisher.
 
 ## What the code measures
 
@@ -24,7 +26,8 @@ What a BRT network's published timetable says about its service: fleet in use th
 | Scheduled speed | Shape length (haversine over shape points) divided by scheduled run time |
 | Span, vehicle-km, departures per hour | Per route, from trips and shapes |
 | Busiest stations | Departures summed to the parent station |
-| Data quality | Missing coordinates, trips without shapes, routes without trips, implausible speeds, duplicate stops |
+| Data quality | Missing coordinates, trips without shapes, routes without trips, implausible speeds, duplicate stops; every issue listed by trip ID |
+| Planning numbers | Fleet with spares, buses idle at midday, bus-hours saved if slow routes reached the median speed, busy routes with no Sunday service |
 
 ## Run it
 

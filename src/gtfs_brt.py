@@ -212,6 +212,53 @@ def quality_checks(t: dict, tt: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=["Check", "Count"])
 
 
+SPARE_RATIO = 0.10  # planning assumption: spare buses as a share of the peak requirement
+
+
+def practical_measures(t: dict, per_day: dict, curves: dict, label: str) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Numbers a planner or contract manager can act on, plus the list of feed errors to fix."""
+    wd = per_day["Weekday"][0]
+    ok = wd[wd["speed_kmh"] <= PLAUSIBLE_KMH]
+    med = ok["speed_kmh"].median()
+    route_med = ok.groupby("route_id")["speed_kmh"].median()
+    slow = ok[ok["route_id"].isin(route_med[route_med < med].index)]
+    hours_saved = (slow["minutes"] - slow["km"] / med * 60).clip(lower=0).sum() / 60
+    bus_hours = ok["minutes"].sum() / 60
+    v = curves["Weekday"]
+    midday = v[(v.index >= 11) & (v.index < 14)].mean()
+    names = t["routes"].set_index("route_id")[label]
+    top = wd.groupby("route_id").size().nlargest(25).index
+    sunday_routes = set(per_day["Sunday"][0]["route_id"]) if "Sunday" in per_day else set()
+    missing_sunday = [r for r in top if r not in sunday_routes]
+    rows = [
+        ("Peak trips running at once, weekday", f"{int(v.max()):,}"),
+        (f"Fleet needed with {SPARE_RATIO:.0%} spares (assumption)", f"{int(np.ceil(v.max() * (1 + SPARE_RATIO))):,}"),
+        ("Buses not needed between 11:00 and 14:00", f"{int(v.max() - midday):,}"),
+        ("Scheduled bus-hours, weekday", f"{bus_hours:,.0f}"),
+        (f"Bus-hours saved each weekday if the {slow['route_id'].nunique()} routes slower than the median "
+         f"({med:.1f} km/h) ran at the median", f"{hours_saved:,.0f} ({hours_saved / bus_hours:.1%})"),
+        ("Of the 25 busiest weekday routes, routes with no Sunday service", f"{len(missing_sunday)}"),
+    ]
+    measures = pd.DataFrame(rows, columns=["Measure", "Value"])
+    no_sunday = pd.DataFrame({"route": [names.get(r, r) for r in missing_sunday],
+                              "weekday_trips": [int((wd["route_id"] == r).sum()) for r in missing_sunday]})
+    # Feed errors, listed trip by trip so the publisher can correct them.
+    all_med = wd.groupby("route_id")["speed_kmh"].median()
+    bad_routes = all_med[all_med > PLAUSIBLE_KMH].index
+    issues = wd[(wd["speed_kmh"] > 60) | wd["route_id"].isin(bad_routes)].copy()
+    issues["issue"] = np.where(issues["route_id"].isin(bad_routes), "route shape and timetable disagree",
+                               "trip scheduled faster than 60 km/h")
+    issues["route"] = issues["route_id"].map(names)
+    issues = issues[["issue", "route", "route_id", "trip_id", "km", "minutes", "speed_kmh"]].round(1)
+    stops = t["stops"].assign(la=pd.to_numeric(t["stops"]["stop_lat"]).round(5),
+                              lo=pd.to_numeric(t["stops"]["stop_lon"]).round(5))
+    dup = stops[stops.duplicated(["stop_name", "la", "lo"], keep=False)]
+    dup_rows = pd.DataFrame({"issue": "duplicate stop (same name and position)", "route": dup["stop_name"],
+                             "route_id": "", "trip_id": "stop_id " + dup["stop_id"]})
+    issues = pd.concat([issues, dup_rows], ignore_index=True)
+    return measures, no_sunday, issues
+
+
 # ---------------------------------------------------------------- charts
 def save(fig, name):
     fig.tight_layout()
@@ -315,6 +362,11 @@ def main(feed: Path, route_filter: str | None = None) -> None:
     })
     summary.to_csv(OUT / "network_summary.csv", encoding="utf-8-sig")
 
+    measures, no_sunday, issues = practical_measures(t, per_day, curves, label)
+    measures.to_csv(OUT / "practical_measures.csv", index=False, encoding="utf-8-sig")
+    no_sunday.to_csv(OUT / "busy_routes_without_sunday_service.csv", index=False, encoding="utf-8-sig")
+    issues.to_csv(OUT / "feed_issues_to_fix.csv", index=False, encoding="utf-8-sig")
+
     c1 = chart_vehicles(curves)
     c2 = chart_speed(k, label)
     c3 = chart_headway_heatmap(tt, k, label)
@@ -331,7 +383,10 @@ def main(feed: Path, route_filter: str | None = None) -> None:
         feed=feed.name, agencies=agency_names, start=start.isoformat(), end=end.isoformat(),
         filter=(", ".join(agency.loc[agency["agency_id"].isin(t["routes"]["agency_id"]), "agency_name"]) + " routes"
                 if route_filter and "agency_id" in agency else (route_filter or "all routes in the feed")),
-        summary=summary.to_html(border=0, classes="t"), c1=c1, c2=c2, c3=c3, c4=c4,
+        summary=summary.to_html(border=0, classes="t"),
+        measures=measures.to_html(border=0, classes="t", index=False),
+        no_sunday=no_sunday.rename(columns={"route": "Route", "weekday_trips": "Weekday trips"}).to_html(border=0, classes="t", index=False),
+        n_issues=f"{len(issues):,}", c1=c1, c2=c2, c3=c3, c4=c4,
         routes=html_table(show.reset_index(drop=True)), quality=q.to_html(border=0, classes="t", index=False),
         generated=datetime.now().strftime("%d %B %Y"))
     findings = ROOT / "src" / "findings.html"

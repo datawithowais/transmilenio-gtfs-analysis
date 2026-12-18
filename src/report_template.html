@@ -29,6 +29,14 @@
 
 <!--FINDINGS-->
 
+<h2>Numbers for planning and contracts</h2>
+<div class="scroll">{measures}</div>
+<p class="note">Bus-hours saved is an upper bound on what bus priority, express patterns and faster boarding could release on the slower routes. It uses the published schedule only.</p>
+
+<h2>Busy weekday routes with no Sunday service</h2>
+<div class="scroll">{no_sunday}</div>
+<p class="note">Sunday service is reduced mainly by withdrawing routes, not by running them less often. Riders of these routes must change buses or use another route on Sundays.</p>
+
 <h2>Network on a typical day</h2>
 <div class="scroll">{summary}</div>
 <p class="note">A typical day is the weekday, Saturday and Sunday with the most scheduled trips in the first five weeks of the feed, so public holidays do not distort the figures. Speeds and vehicle-km use the route shapes in the feed.</p>
@@ -53,6 +61,7 @@
 
 <h2>Data quality checks on the feed</h2>
 <div class="scroll">{quality}</div>
+<p class="note">All {n_issues} affected trips and stops are listed one by one, with route, trip ID, length and scheduled time, in <a href="feed_issues_to_fix.csv">feed_issues_to_fix.csv</a>, ready to send to the feed publisher.</p>
 
 <footer>
 Source: TransMilenio S.A., static GTFS published on the TransMilenio open data portal, licensed CC BY-SA 4.0. This analysis covers the scheduled service only, not actual operations or ridership. Code and method: Python and pandas. Generated {generated}. Agencies in the feed: {agencies}.

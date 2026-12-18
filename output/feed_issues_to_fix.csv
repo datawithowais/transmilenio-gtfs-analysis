@@ -1,0 +1,25 @@
+﻿issue,route,route_id,trip_id,km,minutes,speed_kmh
+trip scheduled faster than 60 km/h,MK86,13179,TD2310031.1.13179,44.7,43.8,61.3
+trip scheduled faster than 60 km/h,MK86,13179,TD2310041.5.13179,44.7,43.2,62.0
+trip scheduled faster than 60 km/h,MK86,13179,TD2310057.1.13179,44.7,44.2,60.6
+trip scheduled faster than 60 km/h,MK86,13179,TD2310065.3.13179,44.7,43.2,62.0
+trip scheduled faster than 60 km/h,MK86,13179,TD2310103.1.13179,44.7,43.5,61.6
+trip scheduled faster than 60 km/h,MK86,13179,TD2310109.1.13179,44.7,42.8,62.7
+trip scheduled faster than 60 km/h,MK86,13179,TD2310110.1.13179,44.7,41.5,64.6
+trip scheduled faster than 60 km/h,MK86,13179,TD2310146.6.13179,44.7,43.8,61.3
+trip scheduled faster than 60 km/h,MK86,13179,TD2310146.7.13179,44.7,41.0,65.4
+trip scheduled faster than 60 km/h,MK86,13179,TD2310148.1.13179,44.7,41.0,65.4
+trip scheduled faster than 60 km/h,MK86,13179,TD2310153.1.13179,44.7,41.5,64.6
+trip scheduled faster than 60 km/h,MK86,13179,TD2310165.2.13179,44.7,43.2,62.0
+trip scheduled faster than 60 km/h,MK86,13179,TD2310193.20.13179,44.7,41.8,64.2
+trip scheduled faster than 60 km/h,MK86,13179,TD2310216.1.13179,44.7,43.5,61.6
+route shape and timetable disagree,S43,13279,TTBC60011.1.13279,24.7,24.0,61.8
+route shape and timetable disagree,K54,12877,TTBC60140.1.12877,23.7,26.0,54.7
+route shape and timetable disagree,S43,13279,TTBC60362.1.13279,24.7,24.0,61.8
+route shape and timetable disagree,L18,13792,TTBC60422.1.13792,25.4,22.8,66.9
+route shape and timetable disagree,H75,13552,TTBC60940.1.13552,28.4,33.8,50.5
+route shape and timetable disagree,H75,13552,TTBC61084.1.13552,28.4,33.8,50.5
+duplicate stop (same name and position),Br. Puente Grande,,stop_id 50435,,,
+duplicate stop (same name and position),Cl 17A,,stop_id 53288,,,
+duplicate stop (same name and position),Cl 17A,,stop_id 74027,,,
+duplicate stop (same name and position),Br. Puente Grande,,stop_id 74030,,,
